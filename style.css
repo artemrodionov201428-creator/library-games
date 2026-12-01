@@ -439,69 +439,211 @@ body::before {
   box-shadow: 4px 4px 0 var(--ink);
 }
 
+/* ===== Панель фильтров ===== */
+.filters {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 34px auto 0;
+  padding: 26px 24px 22px;
+  background: linear-gradient(180deg, #fff8e7 0%, #fff2cc 100%);
+  border: 5px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow:
+    8px 8px 0 var(--ink),
+    0 16px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Цветная плашка-граффити сверху, как у карточек */
+.filters::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--pink) 0 16px,
+    var(--yellow) 16px 32px,
+    var(--blue) 32px 48px,
+    var(--green) 48px 64px
+  );
+  border-bottom: 4px solid var(--ink);
+  border-radius: calc(var(--radius) - 5px) calc(var(--radius) - 5px) 0 0;
+  pointer-events: none;
+}
+
+/* Общая база для всех контролов */
+.filters .search,
+.filters select,
+.filters .fsbros {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 11px 18px;
+  background-color: var(--card-bg);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* ===== Поиск ===== */
+.filters .search {
+  flex: 1 1 240px;
+  min-width: 200px;
+  background-color: #ffffff;
+  cursor: text;
+  padding-left: 20px;
+}
+
+.filters .search::placeholder {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  color: #9a8a70;
+}
+
+/* ===== Селекты ===== */
+.filters select {
+  flex: 0 1 auto;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 40px;
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a1a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Цветовое кодирование фильтров */
+.filters .fplatform {
+  background-color: var(--blue);
+  color: #ffffff;
+}
+
+.filters .fprice {
+  background-color: var(--green);
+  color: var(--ink);
+}
+
+.filters .frating {
+  background-color: var(--yellow);
+  color: var(--ink);
+}
+
+.filters .fsort {
+  background-color: var(--purple);
+  color: #ffffff;
+}
+
+/* Выпадающие пункты */
+.filters option {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: none;
+  color: var(--ink);
+  background: #fff8e7;
+}
+
+/* ===== Кнопка «Сбросить» ===== */
+.filters .fsbros {
+  margin-left: auto;
+  color: #ffffff;
+  padding: 11px 26px;
+  background: linear-gradient(135deg, var(--pink), var(--orange));
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-2deg);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ===== Ховер / фокус ===== */
+.filters .search:hover,
+.filters select:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.filters .search:focus,
+.filters select:focus {
+  transform: translateY(-2px);
+  box-shadow:
+    3px 3px 0 var(--ink),
+    0 0 0 4px rgba(255, 217, 61, 0.9);
+}
+
+.filters .fsbros:hover {
+  transform: translateY(-3px) rotate(2deg) scale(1.04);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.filters .fsbros:active {
+  transform: translate(3px, 3px) rotate(0deg);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
 /* ===== Адаптив ===== */
 @media (max-width: 900px) {
-  .header {
-    padding: 14px 22px;
-    flex-wrap: wrap;
+  .filters {
+    margin-top: 22px;
+    padding: 24px 18px 18px;
     gap: 12px;
   }
 
-  .header h1 {
-    font-size: 24px;
-    -webkit-text-stroke: 2px var(--ink);
-    text-shadow: 3px 3px 0 var(--ink);
+  .filters .search {
+    flex: 1 1 100%;
   }
 
-  .header h3 {
+  .filters select {
+    flex: 1 1 calc(50% - 12px);
+  }
+
+  .filters .fsbros {
+    flex: 1 1 100%;
     margin-left: 0;
-    width: 100%;
-    text-align: center;
-    font-size: 11px;
-    padding: 8px 14px;
-  }
-
-  .main {
-    padding: 30px 22px 50px;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 24px;
-  }
-
-  .card {
-    transform: rotate(0deg) !important;
+    transform: rotate(0deg);
   }
 }
 
 @media (max-width: 520px) {
-  .header h1 {
-    font-size: 19px;
-    -webkit-text-stroke: 1.5px var(--ink);
-    text-shadow: 2px 2px 0 var(--ink);
+  .filters {
+    padding: 22px 14px 16px;
+    gap: 10px;
+    border-width: 4px;
+    box-shadow:
+      6px 6px 0 var(--ink),
+      0 12px 22px rgba(0, 0, 0, 0.35);
   }
 
-  .main {
-    grid-template-columns: 1fr;
-    padding: 22px 14px 38px;
-  }
-
-  .card__image {
-    height: 170px;
-  }
-
-  .title {
-    font-size: 18px;
-  }
-
-  .price {
-    font-size: 18px;
-  }
-
-  .card::after {
-    font-size: 26px;
-  }
-
-  .footer {
+  .filters .search,
+  .filters select,
+  .filters .fsbros {
     font-size: 12px;
-    padding: 20px 16px;
+    padding: 10px 16px;
+  }
+
+  .filters select {
+    flex: 1 1 100%;
+    padding-right: 34px;
   }
 }
