@@ -1,0 +1,507 @@
+/* ===== Базовые сбросы ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #1a3a6b;
+  --bg-2: #2a5fa8;
+  --card-bg: #fff8e7;
+  --yellow: #ffd93d;
+  --yellow-deep: #ffb800;
+  --orange: #ff8c1a;
+  --pink: #ff4d94;
+  --blue: #29b6f6;
+  --blue-deep: #1565c0;
+  --green: #4cd964;
+  --purple: #9c4dff;
+  --ink: #1a1a1a;
+  --text: #1a1a1a;
+  --text-dim: #5a5a5a;
+  --radius: 18px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family:
+    "Comic Sans MS", "Chalkboard SE", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(
+      circle at 20% 15%,
+      rgba(255, 217, 61, 0.35) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(255, 77, 148, 0.3) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 50% 95%,
+      rgba(76, 217, 100, 0.3) 0%,
+      transparent 50%
+    ),
+    linear-gradient(180deg, #2a5fa8 0%, #1a3a6b 55%, #0f2547 100%);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Точки-брызги как от спрея */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px),
+    radial-gradient(circle, rgba(255, 217, 61, 0.15) 2px, transparent 2px);
+  background-size:
+    42px 42px,
+    70px 70px;
+  background-position:
+    0 0,
+    20px 20px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== Шапка ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 44px;
+  background: linear-gradient(180deg, #ffd93d 0%, #ffb800 100%);
+  border-bottom: 5px solid var(--ink);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+}
+
+.header img {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  background: linear-gradient(135deg, #ff4d94, #ff8c1a, #ffd93d);
+  border: 4px solid var(--ink);
+  box-shadow:
+    3px 3px 0 var(--ink),
+    0 0 0 3px #ffffff;
+  transform: rotate(-6deg);
+  transition: transform 0.3s ease;
+}
+
+.header:hover img {
+  transform: rotate(6deg) scale(1.05);
+}
+
+.header h1 {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  -webkit-text-stroke: 2.5px var(--ink);
+  text-shadow:
+    4px 4px 0 var(--ink),
+    0 0 0 var(--ink);
+  font-style: italic;
+  transform: rotate(-2deg);
+}
+
+.header h3 {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  padding: 10px 22px;
+  border: 4px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(2deg);
+}
+
+/* ===== Основной контейнер ===== */
+.main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px 44px 70px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 30px;
+}
+
+/* ===== Карточка игры ===== */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 5px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow:
+    8px 8px 0 var(--ink),
+    0 16px 28px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.22s ease;
+}
+
+.card:nth-child(4n + 1) {
+  transform: rotate(-1deg);
+}
+
+.card:nth-child(4n + 2) {
+  transform: rotate(1.2deg);
+}
+
+.card:nth-child(4n + 3) {
+  transform: rotate(-0.8deg);
+}
+
+.card:nth-child(4n + 4) {
+  transform: rotate(1deg);
+}
+
+/* Цветная верхняя плашка как граффити-тег */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--pink) 0 16px,
+    var(--yellow) 16px 32px,
+    var(--blue) 32px 48px,
+    var(--green) 48px 64px
+  );
+  z-index: 3;
+  border-bottom: 4px solid var(--ink);
+}
+
+/* Уголок-звёздочка */
+.card::after {
+  content: "★";
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  z-index: 4;
+  font-size: 32px;
+  color: var(--yellow);
+  -webkit-text-stroke: 3px var(--ink);
+  line-height: 1;
+  transform: rotate(15deg);
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
+
+.card:hover {
+  transform: translateY(-10px) rotate(0deg) scale(1.02);
+  box-shadow:
+    12px 14px 0 var(--ink),
+    0 24px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Постер */
+.card__image {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  margin-top: 10px;
+  background:
+    radial-gradient(
+      circle at 25% 30%,
+      rgba(255, 217, 61, 0.9) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(255, 77, 148, 0.85) 0%,
+      transparent 55%
+    ),
+    linear-gradient(135deg, #29b6f6 0%, #9c4dff 50%, #ff8c1a 100%);
+  border-bottom: 5px solid var(--ink);
+}
+
+/* Область с текстом */
+.card__description {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 20px 22px;
+  flex: 1;
+  background: linear-gradient(180deg, #fff8e7 0%, #fff2cc 100%);
+}
+
+/* Название */
+.title {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-1.5deg);
+  line-height: 1.15;
+}
+
+/* Краткое описание */
+.text {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-dim);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Строки с метаданными */
+.card__description > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.card__description > div:first-of-type {
+  padding: 14px 0;
+  border-top: 3px dashed var(--ink);
+  border-bottom: 3px dashed var(--ink);
+  justify-content: space-between;
+}
+
+.card__description > div:nth-of-type(2) {
+  gap: 8px;
+}
+
+.card__description > div:last-of-type {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 3px dashed var(--ink);
+  justify-content: space-between;
+}
+
+/* Цена — как ценник на скейт-магазине */
+.price {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  padding: 6px 16px;
+  background: linear-gradient(135deg, var(--pink), var(--orange));
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(-3deg);
+  -webkit-text-stroke: 1px var(--ink);
+}
+
+/* Жанр / год */
+.genre {
+  padding: 6px 14px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--green);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Автор, платформа, озвучка */
+.avtor,
+.platform,
+.lang {
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.avtor {
+  background: var(--purple);
+}
+
+.platform {
+  background: var(--blue);
+}
+
+.lang {
+  background: var(--orange);
+}
+
+/* Технические требования */
+.teh {
+  flex: 1;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #7a6a55;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Рейтинг — медаль */
+.reting {
+  padding: 6px 16px 6px 32px;
+  position: relative;
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--yellow), var(--yellow-deep));
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: rotate(3deg);
+}
+
+.reting::before {
+  content: "★";
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px var(--ink);
+  font-size: 15px;
+}
+
+/* ===== Подвал ===== */
+.footer {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 26px 44px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: repeating-linear-gradient(
+    45deg,
+    #ff4d94 0 20px,
+    #ff8c1a 20px 40px,
+    #ffd93d 40px 60px,
+    #4cd964 60px 80px,
+    #29b6f6 80px 100px
+  );
+  border-top: 5px solid var(--ink);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.footer p {
+  display: inline-block;
+  padding: 8px 22px;
+  background: rgba(26, 26, 26, 0.85);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  transform: rotate(-1.5deg);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 900px) {
+  .header {
+    padding: 14px 22px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+    -webkit-text-stroke: 2px var(--ink);
+    text-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .header h3 {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    padding: 8px 14px;
+  }
+
+  .main {
+    padding: 30px 22px 50px;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    transform: rotate(0deg) !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .header h1 {
+    font-size: 19px;
+    -webkit-text-stroke: 1.5px var(--ink);
+    text-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .main {
+    grid-template-columns: 1fr;
+    padding: 22px 14px 38px;
+  }
+
+  .card__image {
+    height: 170px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .price {
+    font-size: 18px;
+  }
+
+  .card::after {
+    font-size: 26px;
+  }
+
+  .footer {
+    font-size: 12px;
+    padding: 20px 16px;
+  }
+}

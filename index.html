@@ -1,0 +1,60 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <img />
+      <h1>Game Store</h1>
+      <h3>Каталог игр</h3>
+    </header>
+
+    <div class="filters">
+      <input class="search" />
+
+      <select class="fplatform">
+        <option value="">Все платформы</option>
+        <option value="fkomp" class="fkomp">Компьютер</option>
+        <option value="fkons" class="fkons">Консоль</option>
+        <option value="fmob" class="fmob">Мобилка</option>
+      </select>
+
+      <select class="fprice">
+        <option value="">Любая цена</option>
+        <option value="0-1000">до 1000</option>
+        <option value="1000-3000">1000-3000</option>
+        <option value="3000-10000">от 3000</option>
+      </select>
+
+      <select class="frating">
+        <option value="flyb" class="flyb">Любой рейтинг</option>
+        <option value="fpyat" class="fpyat">5</option>
+        <option value="fchetir" class="fchetir">4+</option>
+        <option value="ftri" class="ftri">3+</option>
+      </select>
+
+      <select class="fsort">
+        <option value="" class="fbez">Без сортировки</option>
+        <option value="fpriceverh" class="fpriceverh">Цена ↑</option>
+        <option value="fpricevniz" class="fpricevniz">Цена ↓</option>
+        <option value="fratingvniz" class="fratingvniz">Рейтинг ↓</option>
+        <option value="fgodvniz" class="fgodvniz">Год ↓</option>
+        <option value="fnazv" class="fnazv">По названию</option>
+      </select>
+
+      <button class="fsbros">Сбросить</button>
+      <button class="fpoisk">Поиск</button>
+    </div>
+
+    <main class="main"></main>
+
+    <footer class="footer">
+      <p>© Колев Сергей 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
